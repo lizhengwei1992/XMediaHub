@@ -1,0 +1,6 @@
+{
+  "apiURL": "http://127.0.0.1:9878",
+  "token": "replace-with-your-private-worker-token",
+  "sourceRoot": "/Volumes/YourMedia/YourSourceFolder",
+  "outputRoot": "/Volumes/YourMedia/YourOutputFolder/xmediahub-mvp"
+}

@@ -1,0 +1,15 @@
+{
+  "format": "xmediahub.enrichment-settings.v1",
+  "sources": [
+    {"id":"photos","name":"照片归档","macRoot":"/Users/example/Pictures/Archive","workerRoot":"/mnt/media/photos","enabled":true},
+    {"id":"videos","name":"视频归档","macRoot":"/Users/example/Movies/Archive","workerRoot":"/mnt/media/videos","enabled":true}
+  ],
+  "profiles": [
+    {"id":"local-vision","name":"本地视觉模型","adapter":"openai_compatible","endpoint":"http://127.0.0.1:8081/v1","model":"qwen3.5-27b","credentialEnv":"","locality":"local","capabilities":["vision","text"],"allowMediaUpload":false},
+    {"id":"cloud-vision","name":"Qwen 视觉备选","adapter":"openai_compatible","endpoint":"https://dashscope.aliyuncs.com/compatible-mode/v1","model":"qwen3-vl-plus","credentialEnv":"XMEDIAHUB_QWEN_API_KEY","locality":"cloud","capabilities":["vision","text"],"allowMediaUpload":false}
+  ],
+  "routes":{"vision":"local-vision","text":"cloud-vision"},
+  "tools":{"exiftool":"exiftool","ffmpeg":"ffmpeg","ffprobe":"ffprobe","visionExecutable":"","speechModelDir":"","faceModelDir":""},
+  "runtime":{"executionEnabled":false,"derivedRoot":"","sharedLeasePath":"","gpuConcurrency":1},
+  "clustering":{"personSimilarity":0.6,"sceneSimilarity":0.75,"customSceneLabels":[],"userGroups":[],"constraints":[]}
+}

@@ -1,0 +1,20 @@
+{
+  "ssh_target": "editor@compute-host",
+  "known_hosts": "/absolute/path/to/pinned_known_hosts",
+  "expected_hostname": "your-confirmed-hostname",
+  "remote_root": "/home/editor/work/xmediahub",
+  "python": "/home/editor/speech-env/bin/python",
+  "source_root": "/mnt/media-source/your-folder",
+  "output_root": "/mnt/media-output/xmediahub-mvp",
+  "source_share": "//nas-host/media",
+  "output_share": "//nas-host/media/output",
+  "model_url": "http://127.0.0.1:8081",
+  "model_name": "your-vision-model",
+  "speech_model_dir": "/mnt/models/faster-whisper-small",
+  "port": 8768,
+  "local_port": 9878,
+  "tmux_session": "media-work",
+  "tmux_window": "xmediahub-worker",
+  "mac_source_root": "/Volumes/media/your-folder",
+  "mac_output_root": "/Volumes/media/output/xmediahub-mvp"
+}

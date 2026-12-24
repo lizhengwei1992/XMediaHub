@@ -1,0 +1,16 @@
+{
+  "format": "xmediahub.model-catalog.v1",
+  "downloadsAutomatic": false,
+  "notes": "Catalog only. A deployment must select paths, verify hashes and retain licenses before loading models. Cloud-only vision does not require local Qwen weights.",
+  "models": [
+    {"id":"yunet","purpose":"face_detection","runtime":"OpenCV DNN CPU","revision":"48b10fa505aeb51fbd127fc60a5c660040e823b7","file":"face_detection_yunet_2023mar.onnx","sha256":"8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4","source":"https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet","license":"MIT","requiredFor":"local_person_candidates"},
+    {"id":"sface","purpose":"face_embedding","runtime":"OpenCV DNN CPU","revision":"48b10fa505aeb51fbd127fc60a5c660040e823b7","file":"face_recognition_sface_2021dec.onnx","sha256":"0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79","source":"https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface","license":"Apache-2.0","requiredFor":"local_person_candidates"},
+    {"id":"whisper-small","purpose":"speech_transcription","runtime":"faster-whisper CPU int8","revision":"536b0662742c02347bc0e980a01041f333bce120","source":"https://huggingface.co/Systran/faster-whisper-small/tree/536b0662742c02347bc0e980a01041f333bce120","requiredFor":"local_speech","notes":"Deploy the complete snapshot, tokenizer/config and VAD runtime assets; a single weight file is insufficient. CPU fallback needs no independent GPU."},
+    {"id":"qwen-local","purpose":"sampled_visual_description","runtime":"llama.cpp with multimodal projector","revision":"3221f178a6b842d04f1fb42f1c413534adcc0a6a","source":"https://huggingface.co/unsloth/Qwen3.5-27B-GGUF/tree/3221f178a6b842d04f1fb42f1c413534adcc0a6a","files":[{"name":"Qwen3.5-27B-Q4_K_M.gguf","sha256":"84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806"},{"name":"mmproj-BF16.gguf","sha256":"29fe388bf3a45b981b2b38b966834f90cbabf998158d75ff1dd1b70a9f5f121c"}],"requiredFor":"optional_local_vision","notes":"Keep runtime binary hash and prompt recipe; must hold the shared compute lease for the complete model lifetime. No automatic startup."},
+    {"id":"apple-vision","purpose":"ocr_faces_pose_labels_saliency","runtime":"macOS Vision + ImageIO","requiredFor":"mac_native_evidence","notes":"OS-managed models; record macOS build and each request revision. No separately redistributed weights."}
+  ],
+  "optionalAlgorithms": [
+    {"id":"scenedetect","purpose":"candidate_shot_boundaries","status":"selected_not_integrated","source":"https://www.scenedetect.com/docs/latest/api/detectors.html"},
+    {"id":"semantic_layout","purpose":"2d_or_spherical_exploration","status":"design_only","notes":"Choose embedding model first. Do not mix dimensions or model revisions; projection is a disposable cache, not source truth."}
+  ]
+}

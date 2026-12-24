@@ -1,0 +1,70 @@
+.DS_Store
+.build/
+dist/
+.local/
+*.xcuserstate
+__pycache__/
+*.pyc
+
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p8
+*.p12
+known_hosts
+id_ed25519
+id_rsa
+
+# Private client and worker settings. Keep *.example.json public.
+config.json
+deployment.json
+deployment-settings.json
+worker-secret.json
+worker-config.json
+worker-deployment.json
+library-analysis-config.json
+library-analysis-deployment.json
+library-connection.json
+creation-connection.json
+semantic-provider.json
+enrichment-settings.json
+photo-analysis.json
+voice-cloning.json
+
+# Local media catalogs, SQLite sidecars and library backups
+*.xmhlibrary/
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+.xmh-backup-*
+
+# Local agent tooling and in-progress product/design/acceptance documents.
+# Keep these files on disk; they are not part of the public source snapshot.
+/AGENTS.md
+/.agents/
+/skills-lock.json
+/产品规划文档.md
+/版本计划.md
+/docs/*
+!/docs/config.example.json
+!/docs/config/
+!/docs/schema/
+!/docs/images/
+
+# Only reviewed documentation images belong in docs/images/.
+*.heic
+*.HEIC
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.m4a
+*.wav
+*.mp3
+*.gguf
+*.onnx
+*.safetensors
